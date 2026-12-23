@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator OS — Free YouTube Creator Tools: Hook Analyser, Thumbnail Checker, Content Calendar</title>
+<meta name="description" content="Creator OS is a free, open-source creator dashboard: hook & title analyser, thumbnail text checker, AI prompt builder, caption & hashtag formatter, content calendar planner and script timer. No signup, runs in your browser.">
+<meta name="keywords" content="youtube creator tools, thumbnail checker, hook analyser, title analyser, content calendar, prompt builder, hashtag formatter, script timer, creator dashboard, open source">
+<meta name="author" content="Yuvraj Pathak">
+<meta property="og:title" content="Creator OS — one dashboard for creators">
+<meta property="og:description" content="Hook analyser, thumbnail checker, prompt builder, caption formatter, content calendar and script timer. Free and open source.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span> Creator OS</div>
+  <nav aria-label="Modules">
+    <button data-tab="hook" class="nav-btn active">Hook Analyser</button>
+    <button data-tab="thumb" class="nav-btn">Thumbnail</button>
+    <button data-tab="prompt" class="nav-btn">Prompt Builder</button>
+    <button data-tab="caption" class="nav-btn">Caption</button>
+    <button data-tab="calendar" class="nav-btn">Calendar</button>
+    <button data-tab="timer" class="nav-btn">Script Timer</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>One dashboard.<br><span class="grad">Every creator tool.</span></h1>
+    <p>Analyse hooks, check thumbnails, build prompts, format captions, plan content and time scripts — free, private, in your browser.</p>
+  </section>
+
+  <section id="tab-hook" class="panel active" aria-label="Hook and title analyser">
+    <h2>🪝 Hook &amp; Title Analyser</h2>
+    <p class="hint">Paste a title or opening hook. Get a score based on length, curiosity signals and clarity.</p>
+    <input id="hook-input" type="text" placeholder="e.g. Ye setting abhi band karo!" maxlength="120">
+    <button class="primary" id="hook-btn">Analyse</button>
+    <div id="hook-result" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-thumb" class="panel" aria-label="Thumbnail text checker">
+    <h2>🔍 Thumbnail Text Checker</h2>
+    <p class="hint">See your thumbnail text at real feed sizes. If you can't read the smallest one, viewers can't either.</p>
+    <input id="thumb-input" type="text" value="YE SETTING BAND KARO!" maxlength="60">
+    <button class="primary" id="thumb-btn">Check readability</button>
+    <div id="thumb-result" class="sizes"></div>
+    <p id="thumb-verdict" class="result"></p>
+  </section>
+
+  <section id="tab-prompt" class="panel" aria-label="AI prompt builder">
+    <h2>🤖 AI Prompt Builder</h2>
+    <p class="hint">Role → Task → Context → Format → Constraints. Weak prompt, weak answer.</p>
+    <label>Role<input id="p-role" value="an expert short-form video scriptwriter"></label>
+    <label>Task<textarea id="p-task" rows="2">Write a 45-second script about a hidden phone setting</textarea></label>
+    <label>Context<textarea id="p-ctx" rows="2">Audience: Indian viewers, Hinglish. Beginner-friendly, no jargon.</textarea></label>
+    <label>Format<select id="p-fmt"><option>Hook → 3 points → verdict</option><option>Bullet list</option><option>Step-by-step</option><option>Table</option><option>Short paragraph</option></select></label>
+    <label>Constraints<input id="p-con" value="Under 120 words. No hype. One clear verdict at the end."></label>
+    <button class="primary" id="prompt-btn">Build prompt</button>
+    <button id="prompt-copy">Copy</button>
+    <pre id="prompt-result" class="result"></pre>
+  </section>
+
+  <section id="tab-caption" class="panel" aria-label="Caption and hashtag formatter">
+    <h2>✍️ Caption + Hashtag Formatter</h2>
+    <p class="hint">Paste a messy caption. Get it cleaned, hashtags deduped and moved to the end, with platform limits.</p>
+    <textarea id="cap-input" rows="5" placeholder="Paste caption with #hashtags anywhere..."></textarea>
+    <button class="primary" id="cap-btn">Format</button>
+    <button id="cap-copy">Copy</button>
+    <pre id="cap-result" class="result"></pre>
+    <p id="cap-meta" class="hint"></p>
+  </section>
+
+  <section id="tab-calendar" class="panel" aria-label="Content calendar planner">
+    <h2>🗓️ Content Calendar</h2>
+    <p class="hint">Plan ideas with status. Saved in your browser (localStorage). Export anytime.</p>
+    <div class="row">
+      <input id="cal-title" placeholder="Video idea title">
+      <select id="cal-niche"><option>Tech</option><option>AI</option><option>Productivity</option><option>Other</option></select>
+      <input id="cal-date" type="date">
+      <button class="primary" id="cal-add">Add</button>
+      <button id="cal-export">Export JSON</button>
+    </div>
+    <ul id="cal-list" class="cal-list"></ul>
+  </section>
+
+  <section id="tab-timer" class="panel" aria-label="Script timer">
+    <h2>⏱️ Script Timer</h2>
+    <p class="hint">Paste your script. Speaking time at a natural Hinglish pace (~140 words/minute), with per-section timing.</p>
+    <textarea id="timer-input" rows="7" placeholder="Paste script here..."></textarea>
+    <label>Pace (words/min)<input id="timer-pace" type="number" value="140" min="80" max="220"></label>
+    <button class="primary" id="timer-btn">Time it</button>
+    <div id="timer-result" class="result" aria-live="polite"></div>
+  </section>
+</main>
+<footer>
+  <p>Creator OS · Built by <a href="https://github.com/MisterYuvrajPathak">Yuvraj Pathak</a> · MIT License · No data leaves your browser.</p>
+</footer>
+<script src="js/modules/hook.js"></script>
+<script src="js/modules/thumbnail.js"></script>
+<script src="js/modules/prompt.js"></script>
+<script src="js/modules/caption.js"></script>
+<script src="js/modules/calendar.js"></script>
+<script src="js/modules/timer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
