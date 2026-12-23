@@ -10,75 +10,91 @@
 <meta property="og:title" content="Creator OS — one dashboard for creators">
 <meta property="og:description" content="Hook analyser, thumbnail checker, prompt builder, caption formatter, content calendar and script timer. Free and open source.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<meta property="og:image" content="banner.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to tools</a>
+<div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <header class="topbar">
-  <div class="brand"><span class="logo">◈</span> Creator OS</div>
+  <div class="brand"><span class="logo" aria-hidden="true">◈</span><span>Creator OS<small>Creator dashboard</small></span></div>
   <nav aria-label="Modules">
-    <button data-tab="hook" class="nav-btn active">Hook Analyser</button>
-    <button data-tab="thumb" class="nav-btn">Thumbnail</button>
-    <button data-tab="prompt" class="nav-btn">Prompt Builder</button>
-    <button data-tab="caption" class="nav-btn">Caption</button>
-    <button data-tab="calendar" class="nav-btn">Calendar</button>
-    <button data-tab="timer" class="nav-btn">Script Timer</button>
+    <button type="button" data-tab="hook" class="nav-btn active" aria-controls="tab-hook">Hook Analyser</button>
+    <button type="button" data-tab="thumb" class="nav-btn" aria-controls="tab-thumb">Thumbnail</button>
+    <button type="button" data-tab="prompt" class="nav-btn" aria-controls="tab-prompt">Prompt Builder</button>
+    <button type="button" data-tab="caption" class="nav-btn" aria-controls="tab-caption">Caption</button>
+    <button type="button" data-tab="calendar" class="nav-btn" aria-controls="tab-calendar">Calendar</button>
+    <button type="button" data-tab="timer" class="nav-btn" aria-controls="tab-timer">Script Timer</button>
   </nav>
 </header>
-<main>
+<main id="main">
   <section class="hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free · Open source · Runs locally</p>
     <h1>One dashboard.<br><span class="grad">Every creator tool.</span></h1>
     <p>Analyse hooks, check thumbnails, build prompts, format captions, plan content and time scripts — free, private, in your browser.</p>
+    <div class="hero-stats" role="list" aria-label="At a glance">
+      <div role="listitem"><strong>6</strong><span>creator tools, one page</span></div>
+      <div role="listitem"><strong>0</strong><span>signups or uploads</span></div>
+      <div role="listitem"><strong>100%</strong><span>local — data stays here</span></div>
+      <div role="listitem"><strong>MIT</strong><span>open-source licence</span></div>
+    </div>
   </section>
 
   <section id="tab-hook" class="panel active" aria-label="Hook and title analyser">
     <h2>🪝 Hook &amp; Title Analyser</h2>
     <p class="hint">Paste a title or opening hook. Get a score based on length, curiosity signals and clarity.</p>
-    <input id="hook-input" type="text" placeholder="e.g. Ye setting abhi band karo!" maxlength="120">
-    <button class="primary" id="hook-btn">Analyse</button>
+    <label class="sr-only" for="hook-input">Title or opening hook</label>
+    <input id="hook-input" type="text" autocomplete="off" placeholder="e.g. Ye setting abhi band karo!" maxlength="120">
+    <button type="button" class="primary" id="hook-btn">Analyse</button>
     <div id="hook-result" class="result" aria-live="polite"></div>
   </section>
 
   <section id="tab-thumb" class="panel" aria-label="Thumbnail text checker">
     <h2>🔍 Thumbnail Text Checker</h2>
     <p class="hint">See your thumbnail text at real feed sizes. If you can't read the smallest one, viewers can't either.</p>
-    <input id="thumb-input" type="text" value="YE SETTING BAND KARO!" maxlength="60">
-    <button class="primary" id="thumb-btn">Check readability</button>
-    <div id="thumb-result" class="sizes"></div>
-    <p id="thumb-verdict" class="result"></p>
+    <label class="sr-only" for="thumb-input">Thumbnail text</label>
+    <input id="thumb-input" type="text" autocomplete="off" value="YE SETTING BAND KARO!" maxlength="60">
+    <button type="button" class="primary" id="thumb-btn">Check readability</button>
+    <div id="thumb-result" class="sizes" aria-live="polite"></div>
+    <p id="thumb-verdict" class="result" aria-live="polite"></p>
   </section>
 
   <section id="tab-prompt" class="panel" aria-label="AI prompt builder">
     <h2>🤖 AI Prompt Builder</h2>
     <p class="hint">Role → Task → Context → Format → Constraints. Weak prompt, weak answer.</p>
-    <label>Role<input id="p-role" value="an expert short-form video scriptwriter"></label>
-    <label>Task<textarea id="p-task" rows="2">Write a 45-second script about a hidden phone setting</textarea></label>
-    <label>Context<textarea id="p-ctx" rows="2">Audience: Indian viewers, Hinglish. Beginner-friendly, no jargon.</textarea></label>
-    <label>Format<select id="p-fmt"><option>Hook → 3 points → verdict</option><option>Bullet list</option><option>Step-by-step</option><option>Table</option><option>Short paragraph</option></select></label>
-    <label>Constraints<input id="p-con" value="Under 120 words. No hype. One clear verdict at the end."></label>
-    <button class="primary" id="prompt-btn">Build prompt</button>
-    <button id="prompt-copy">Copy</button>
-    <pre id="prompt-result" class="result"></pre>
+    <label for="p-role">Role<input id="p-role" autocomplete="off" value="an expert short-form video scriptwriter"></label>
+    <label for="p-task">Task<textarea id="p-task" rows="2">Write a 45-second script about a hidden phone setting</textarea></label>
+    <label for="p-ctx">Context<textarea id="p-ctx" rows="2">Audience: Indian viewers, Hinglish. Beginner-friendly, no jargon.</textarea></label>
+    <label for="p-fmt">Format<select id="p-fmt"><option>Hook → 3 points → verdict</option><option>Bullet list</option><option>Step-by-step</option><option>Table</option><option>Short paragraph</option></select></label>
+    <label for="p-con">Constraints<input id="p-con" autocomplete="off" value="Under 120 words. No hype. One clear verdict at the end."></label>
+    <button type="button" class="primary" id="prompt-btn">Build prompt</button>
+    <button type="button" id="prompt-copy">Copy</button>
+    <pre id="prompt-result" class="result" aria-live="polite" aria-label="Built prompt"></pre>
   </section>
 
   <section id="tab-caption" class="panel" aria-label="Caption and hashtag formatter">
     <h2>✍️ Caption + Hashtag Formatter</h2>
     <p class="hint">Paste a messy caption. Get it cleaned, hashtags deduped and moved to the end, with platform limits.</p>
+    <label class="sr-only" for="cap-input">Caption with hashtags</label>
     <textarea id="cap-input" rows="5" placeholder="Paste caption with #hashtags anywhere..."></textarea>
-    <button class="primary" id="cap-btn">Format</button>
-    <button id="cap-copy">Copy</button>
-    <pre id="cap-result" class="result"></pre>
-    <p id="cap-meta" class="hint"></p>
+    <button type="button" class="primary" id="cap-btn">Format</button>
+    <button type="button" id="cap-copy">Copy</button>
+    <pre id="cap-result" class="result" aria-live="polite" aria-label="Formatted caption"></pre>
+    <p id="cap-meta" class="hint" aria-live="polite"></p>
   </section>
 
   <section id="tab-calendar" class="panel" aria-label="Content calendar planner">
     <h2>🗓️ Content Calendar</h2>
     <p class="hint">Plan ideas with status. Saved in your browser (localStorage). Export anytime.</p>
     <div class="row">
-      <input id="cal-title" placeholder="Video idea title">
-      <select id="cal-niche"><option>Tech</option><option>AI</option><option>Productivity</option><option>Other</option></select>
-      <input id="cal-date" type="date">
-      <button class="primary" id="cal-add">Add</button>
-      <button id="cal-export">Export JSON</button>
+      <input id="cal-title" placeholder="Video idea title" aria-label="Video idea title" autocomplete="off">
+      <select id="cal-niche" aria-label="Niche"><option>Tech</option><option>AI</option><option>Productivity</option><option>Other</option></select>
+      <input id="cal-date" type="date" aria-label="Planned date">
+      <button type="button" class="primary" id="cal-add">Add</button>
+      <button type="button" id="cal-export">Export JSON</button>
     </div>
     <ul id="cal-list" class="cal-list"></ul>
   </section>
@@ -86,14 +102,15 @@
   <section id="tab-timer" class="panel" aria-label="Script timer">
     <h2>⏱️ Script Timer</h2>
     <p class="hint">Paste your script. Speaking time at a natural Hinglish pace (~140 words/minute), with per-section timing.</p>
+    <label class="sr-only" for="timer-input">Script text</label>
     <textarea id="timer-input" rows="7" placeholder="Paste script here..."></textarea>
-    <label>Pace (words/min)<input id="timer-pace" type="number" value="140" min="80" max="220"></label>
-    <button class="primary" id="timer-btn">Time it</button>
+    <label for="timer-pace">Pace (words/min)<input id="timer-pace" type="number" value="140" min="80" max="220"></label>
+    <button type="button" class="primary" id="timer-btn">Time it</button>
     <div id="timer-result" class="result" aria-live="polite"></div>
   </section>
 </main>
 <footer>
-  <p>Creator OS · Built by <a href="https://github.com/MisterYuvrajPathak">Yuvraj Pathak</a> · MIT License · No data leaves your browser.</p>
+  <p>Creator OS · Built by <a href="https://github.com/MisterYuvrajPathak" rel="author noopener">Yuvraj Pathak</a> · MIT License · No data leaves your browser.</p>
 </footer>
 <script src="js/modules/hook.js"></script>
 <script src="js/modules/thumbnail.js"></script>

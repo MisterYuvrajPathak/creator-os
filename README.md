@@ -1,10 +1,10 @@
 <p align="center"><img src="banner.svg" alt="Creator OS — free YouTube creator tools dashboard" width="100%"/></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/modules-6-2563eb?style=for-the-badge" alt="6 modules"/>
-  <img src="https://img.shields.io/badge/no_build_step-vanilla_JS-7c3aed?style=for-the-badge" alt="Vanilla JS"/>
-  <img src="https://img.shields.io/badge/license-MIT-059669?style=for-the-badge" alt="MIT"/>
-  <img src="https://img.shields.io/badge/privacy-runs_locally-0ea5e9?style=for-the-badge" alt="Runs locally"/>
+  <img src="https://img.shields.io/badge/modules-6-7c3aed?style=for-the-badge" alt="6 modules"/>
+  <img src="https://img.shields.io/badge/no_build_step-vanilla_JS-3b82f6?style=for-the-badge" alt="Vanilla JS"/>
+  <img src="https://img.shields.io/badge/license-MIT-0f172a?style=for-the-badge" alt="MIT"/>
+  <img src="https://img.shields.io/badge/privacy-runs_locally-8b5cf6?style=for-the-badge" alt="Runs locally"/>
 </p>
 
 # Creator OS
@@ -14,6 +14,14 @@
 > Built by a creator who needed every one of these tools daily, and got tired of opening six different websites.
 
 ## ✨ Features
+
+| | |
+|---|---|
+| **Design** | Dark aurora glass — gradient mesh, frosted panels, micro-interactions, responsive, `prefers-reduced-motion` aware |
+| **Privacy** | Everything runs client-side; calendar data stays in your browser's `localStorage` |
+| **Stack** | Vanilla HTML/CSS/JS — no framework, no bundler, no install |
+
+### The six modules
 
 | Module | What it does |
 |---|---|
@@ -36,8 +44,7 @@ Or just open `index.html` in any modern browser.
 
 ## 📸 Screenshots
 
-<!-- Add screenshots here: assets/screenshot-hook.png, assets/screenshot-calendar.png -->
-*Screenshots coming with the first release — the UI is light glassmorphism, blue/violet, rounded cards.*
+The banner above is the real design language of the app: premium dark glass, aurora gradient mesh, frosted panels with gradient borders. Run it locally (below) to see the live UI — no build step.
 
 ## 🏗️ Architecture
 
@@ -46,7 +53,7 @@ Vanilla HTML/CSS/JS, deliberately. No framework, no bundler — the whole app is
 ```
 creator-os/
 ├── index.html            # semantic markup, SEO meta, module panels
-├── css/styles.css        # glassmorphism design system
+├── css/styles.css        # premium dark glass design system (violet/blue)
 ├── js/
 │   ├── app.js            # tab routing + module wiring
 │   └── modules/
@@ -63,7 +70,7 @@ Each module is a small IIFE exposing one function on `window.CreatorOS` — inde
 
 ## 🗺️ Roadmap
 
-- [ ] Dark mode
+- [ ] Light theme toggle
 - [ ] Title A/B comparison mode
 - [ ] Thumbnail image upload preview (not just text)
 - [ ] Calendar: drag-to-reschedule, weekly view
@@ -82,3 +89,26 @@ Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Good first co
 ## 📄 License
 
 [MIT](LICENSE) — use it, fork it, ship your videos.
+
+## 🚀 Try it in 30 seconds
+
+```bash
+git clone https://github.com/MisterYuvrajPathak/creator-os.git
+cd creator-os
+# open index.html in your browser — that's it, no build step
+```
+
+**First thing to try:** Open the dashboard, pick a tool from the top nav, and try the hook analyser first — no signup, data stays local.
+
+## ⭐ Why star this repo?
+
+Six creator tools in one dashboard: hooks, thumbnails, prompts, captions, calendar, script timer.
+
+- **Free & open source (MIT)** — use it, fork it, learn from it
+- **No signup, no tracking** — everything runs locally in your browser
+- **Readable vanilla code** — HTML/CSS/JS you can actually study, no framework magic
+
+If this saved you time or taught you something, a ⭐ star helps other creators/developers discover it — and tells me to keep building tools like this. Issues and pull requests are welcome.
+
+---
+Built by [Yuvraj Pathak](https://github.com/MisterYuvrajPathak) — independent developer building UI/UX, web tools and AI products.

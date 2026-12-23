@@ -1,14 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset=".5" stop-color="#eff6ff"/><stop offset="1" stop-color="#ede9fe"/></linearGradient>
-<linearGradient id="tx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2563eb" flood-opacity="0.18"/></filter></defs>
-<rect width="1200" height="340" fill="url(#bg)"/>
-<circle cx="80" cy="20" r="170" fill="#93c5fd" opacity=".35"><animate attributeName="r" values="155;185;155" dur="7s" repeatCount="indefinite"/></circle>
-<circle cx="1140" cy="330" r="190" fill="#c4b5fd" opacity=".35"><animate attributeName="r" values="175;205;175" dur="8s" repeatCount="indefinite"/></circle>
-<rect x="210" y="48" width="780" height="244" rx="42" fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".9" filter="url(#soft)"/>
-<rect x="490" y="74" width="220" height="34" rx="17" fill="#2563eb"/>
-<text x="600" y="97" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2">◈ CREATOR DASHBOARD</text>
-<text x="600" y="178" font-family="-apple-system,Helvetica,Arial" font-size="72" font-weight="800" fill="url(#tx)" text-anchor="middle">Creator OS</text>
-<text x="600" y="222" font-family="-apple-system,Helvetica,Arial" font-size="22" fill="#334155" text-anchor="middle">Hook analyser · Thumbnail checker · Prompt builder · Calendar</text>
-<text x="600" y="260" font-family="-apple-system,Helvetica,Arial" font-size="17" font-style="italic" fill="#64748b" text-anchor="middle">Free, open source, runs in your browser. No signup.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Creator OS — free YouTube creator tools dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090d1a"/><stop offset=".55" stop-color="#05070d"/><stop offset="1" stop-color="#0d0a1f"/>
+    </linearGradient>
+    <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset=".58" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity=".65"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset=".8" stop-color="#a78bfa" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="glowB" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowV" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0v56" fill="none" stroke="#ffffff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <circle cx="150" cy="-40" r="330" fill="url(#glowB)"/>
+  <circle cx="1160" cy="30" r="360" fill="url(#glowV)"/>
+  <circle cx="640" cy="470" r="300" fill="url(#glowV)" opacity=".55"/>
+  <g filter="url(#soft)">
+    <rect x="215" y="62" width="850" height="296" rx="36" fill="#ffffff" fill-opacity=".05" stroke="url(#edge)" stroke-width="1.5"/>
+  </g>
+  <rect x="215" y="62" width="850" height="1.5" rx="1" fill="#ffffff" fill-opacity=".16"/>
+  <rect x="492" y="96" width="296" height="36" rx="18" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".16"/>
+  <circle cx="522" cy="114" r="5" fill="#34d399"/>
+  <text x="652" y="120" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#c3cbe6" text-anchor="middle" letter-spacing="3">◈ CREATOR DASHBOARD</text>
+  <text x="640" y="214" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="84" font-weight="800" letter-spacing="-2.5" fill="url(#tx)" text-anchor="middle">Creator OS</text>
+  <text x="640" y="262" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="23" fill="#e6ebff" text-anchor="middle">Hook analyser · Thumbnail checker · Prompt builder · Calendar</text>
+  <text x="640" y="302" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" fill="#93a0c2" text-anchor="middle">Free, open source, runs in your browser. No signup, no uploads.</text>
 </svg>
